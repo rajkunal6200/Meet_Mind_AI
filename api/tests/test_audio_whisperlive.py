@@ -116,6 +116,8 @@ async def collect_events(provider: WhisperLiveTranscriptionProvider) -> list[Tra
 async def test_provider_initializes_local_model_and_streams_pcm16(monkeypatch: pytest.MonkeyPatch) -> None:
     import app.audio.transcription.providers.whisperlive as local_module
 
+    # Keep the auto-detect case independent of the developer's local .env.
+    monkeypatch.setattr(local_module.settings, "LOCAL_STT_LANGUAGE", None)
     socket = FakeWhisperLiveSocket()
     called: dict[str, Any] = {}
 

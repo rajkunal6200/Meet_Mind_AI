@@ -5,10 +5,11 @@ import { MicrophoneCaptureControls } from '@/components/meeting/MicrophoneCaptur
 const devices = [{ deviceId: 'mic-1', label: 'USB Microphone' }]
 
 describe('MicrophoneCaptureControls', () => {
-  it('shows microphone off until the user starts capture and exposes permission and source controls', () => {
+  it('shows capture off until the user starts it and exposes permission and source controls', () => {
     const onStart = vi.fn()
     const onStop = vi.fn()
     const onDeviceChange = vi.fn()
+    const onSourceChange = vi.fn()
     render(
       <MicrophoneCaptureControls
         captureState="idle"
@@ -16,23 +17,26 @@ describe('MicrophoneCaptureControls', () => {
         connectionState="disconnected"
         devices={devices}
         selectedDeviceId=""
+        captureSource="microphone"
         droppedChunks={0}
         error={null}
         onStart={onStart}
         onStop={onStop}
         onDeviceChange={onDeviceChange}
+        onSourceChange={onSourceChange}
       />,
     )
-    expect(screen.getByText('Microphone off')).toBeInTheDocument()
+    expect(screen.getByText('Audio capture is off')).toBeInTheDocument()
     expect(screen.getByText('unknown')).toBeInTheDocument()
     expect(screen.getByRole('option', { name: 'USB Microphone' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Stop capture' })).toBeDisabled()
 
-    fireEvent.change(screen.getByLabelText('Audio source'), { target: { value: 'mic-1' } })
+    fireEvent.change(screen.getByLabelText('Microphone device'), { target: { value: 'mic-1' } })
     expect(onDeviceChange).toHaveBeenCalledWith('mic-1')
-    fireEvent.click(screen.getByRole('button', { name: 'Start microphone' }))
+    fireEvent.change(screen.getByLabelText('Audio source'), { target: { value: 'browser_tab' } })
+    expect(onSourceChange).toHaveBeenCalledWith('browser_tab')
+    fireEvent.click(screen.getByRole('button', { name: 'Start capture' }))
     expect(onStart).toHaveBeenCalledOnce()
-    expect(screen.getByText(/Capture starts only when you choose Start microphone/)).toBeInTheDocument()
   })
 
   it('shows a recording indicator, connection status, dropped audio, and a stop control', () => {
@@ -51,7 +55,7 @@ describe('MicrophoneCaptureControls', () => {
         onDeviceChange={vi.fn()}
       />,
     )
-    expect(screen.getByText('Recording from microphone')).toBeInTheDocument()
+    expect(screen.getByText('Audio capture is live')).toBeInTheDocument()
     expect(screen.getByText('reconnecting')).toBeInTheDocument()
     expect(screen.getByText(/Dropped 3 stale audio chunks/)).toBeInTheDocument()
     expect(screen.getByRole('alert')).toHaveTextContent('Audio connection encountered an error')
