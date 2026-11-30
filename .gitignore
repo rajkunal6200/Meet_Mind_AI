@@ -1,0 +1,45 @@
+# Git
+.git/
+*.pyc
+__pycache__/
+*.tsbuildinfo
+
+# Local WhisperLive checkout (used only for native development)
+WhisperLive/
+
+# Python
+*.egg-info/
+.venv/
+venv/
+dist/
+build/
+
+# Node
+node_modules/
+.next/
+dist/
+
+# Environment — never commit secrets
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+coverage/
+lcov.info
+
+# Logs
+*.log
