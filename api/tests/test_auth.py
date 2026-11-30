@@ -16,7 +16,7 @@ from urllib.parse import parse_qs, urlparse
 
 import pytest
 from httpx import AsyncClient
-from jose import jwt
+import jwt
 from sqlalchemy import select
 
 from app.core.config import settings

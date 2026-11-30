@@ -15,7 +15,7 @@ describe('ProtectedRoute', () => {
 
   it('redirects unauthenticated users to /login', () => {
     render(
-      <MemoryRouter initialEntries={['/dashboard']}>
+      <MemoryRouter initialEntries={['/dashboard']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Routes>
           <Route
             path="/dashboard"
@@ -49,7 +49,7 @@ describe('ProtectedRoute', () => {
     })
 
     render(
-      <MemoryRouter initialEntries={['/dashboard']}>
+      <MemoryRouter initialEntries={['/dashboard']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Routes>
           <Route
             path="/dashboard"
@@ -74,7 +74,7 @@ describe('PublicOnlyRoute', () => {
 
   it('renders public guest content when not logged in', () => {
     render(
-      <MemoryRouter initialEntries={['/login']}>
+      <MemoryRouter initialEntries={['/login']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Routes>
           <Route
             path="/login"
@@ -106,7 +106,7 @@ describe('PublicOnlyRoute', () => {
     })
 
     render(
-      <MemoryRouter initialEntries={['/login']}>
+      <MemoryRouter initialEntries={['/login']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Routes>
           <Route
             path="/login"

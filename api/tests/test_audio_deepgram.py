@@ -10,7 +10,6 @@ from app.audio.exceptions import TranscriptionServiceError
 from app.audio.providers.deepgram import DeepgramStreamingClient
 
 
-@pytest.mark.asyncio
 class TestDeepgramClient:
     """Test suite for DeepgramStreamingClient."""
 

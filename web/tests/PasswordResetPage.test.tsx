@@ -22,7 +22,7 @@ describe('password recovery pages', () => {
       reset_url: 'http://localhost:5173/reset-password?token=dev-token',
     })
     const user = userEvent.setup()
-    render(<MemoryRouter><ForgotPasswordPage /></MemoryRouter>)
+    render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><ForgotPasswordPage /></MemoryRouter>)
 
     await user.type(screen.getByLabelText(/email/i), 'person@example.com')
     await user.click(screen.getByRole('button', { name: /send reset instructions/i }))
@@ -41,7 +41,7 @@ describe('password recovery pages', () => {
     })
     const user = userEvent.setup()
     render(
-      <MemoryRouter initialEntries={['/reset-password?token=one-time-token']}>
+      <MemoryRouter initialEntries={['/reset-password?token=one-time-token']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <Routes>
           <Route path="/reset-password" element={<ResetPasswordPage />} />
           <Route path="/login" element={<p>Password reset complete</p>} />
@@ -64,7 +64,7 @@ describe('password recovery pages', () => {
   it('does not submit mismatched passwords', async () => {
     const user = userEvent.setup()
     render(
-      <MemoryRouter initialEntries={['/reset-password?token=one-time-token']}>
+      <MemoryRouter initialEntries={['/reset-password?token=one-time-token']} future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <ResetPasswordPage />
       </MemoryRouter>,
     )

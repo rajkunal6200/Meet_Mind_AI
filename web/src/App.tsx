@@ -41,7 +41,7 @@ export default function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <BrowserRouter>
+      <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
         <div className="min-h-screen bg-surface-50 font-sans antialiased text-surface-900 selection:bg-brand-100 selection:text-brand-900">
           <Navbar />
           <Routes>

@@ -5,7 +5,7 @@
 fastapi==0.115.5
 uvicorn[standard]==0.32.1
 websockets>=14,<18
-orjson==3.10.11
+orjson==3.13.0
 
 # ── Pydantic & Settings ───────────────────────────────────────────────────────
 pydantic==2.10.1
@@ -24,7 +24,7 @@ redis[hiredis]==5.2.0
 structlog==24.4.0
 
 # ── Security & Authentication ───────────────────────────────────────────────
-python-jose[cryptography]==3.3.0
+PyJWT[crypto]==2.15.1
 pwdlib[argon2]>=0.3.1
 email-validator>=2.3.0
 
@@ -37,6 +37,6 @@ pytest-asyncio==0.24.0
 pytest-cov==6.0.0
 anyio==4.7.0
 aiosqlite>=0.21.0
-langgraph==0.2.60
+langgraph==1.2.24
 python-docx==1.2.0
 reportlab==4.4.4

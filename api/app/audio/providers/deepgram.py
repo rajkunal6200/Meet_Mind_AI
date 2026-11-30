@@ -10,7 +10,7 @@ import json
 import urllib.parse
 
 import websockets
-from websockets.client import WebSocketClientProtocol
+from websockets.asyncio.client import ClientConnection
 
 from app.audio.base import (
     AudioChunk,
@@ -52,7 +52,7 @@ class DeepgramStreamingClient(TranscriptionProvider, AudioSink):
         self.interim_results = interim_results
         self.smart_format = smart_format
 
-        self._ws: WebSocketClientProtocol | None = None
+        self._ws: ClientConnection | None = None
         self._receive_task: asyncio.Task | None = None
         self._callbacks: list[TranscriptionCallback] = []
         self._metadata: AudioStreamMetadata | None = None

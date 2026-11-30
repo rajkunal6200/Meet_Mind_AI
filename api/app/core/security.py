@@ -12,7 +12,8 @@ import secrets
 from typing import Any
 
 from cryptography.fernet import Fernet
-from jose import JWTError, jwt
+import jwt
+from jwt.exceptions import PyJWTError
 from pwdlib import PasswordHash
 from pwdlib.hashers.argon2 import Argon2Hasher
 
@@ -99,7 +100,7 @@ def decode_access_token(token: str) -> dict[str, Any] | None:
         if payload.get("type") != "access":
             return None
         return payload
-    except JWTError:
+    except PyJWTError:
         return None
 
 
