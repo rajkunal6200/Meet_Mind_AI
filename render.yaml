@@ -1,6 +1,6 @@
 # MeetMind AI — free Render demo
 # This profile keeps inference local and uses simulated transcription so it fits
-# Render's free compute limits. It is for a demo, not long-running meetings.
+# Render’s free compute limits. It is for a demo, not long-running meetings.
 services:
   - type: web
     name: meetmind-demo-api
@@ -9,7 +9,6 @@ services:
     region: singapore
     dockerfilePath: ./api/Dockerfile
     dockerContext: ./api
-    dockerCommand: /bin/sh -c 'alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 10000'
     healthCheckPath: /api/v1/ping
     envVars:
       - key: SECRET_KEY
@@ -53,7 +52,6 @@ services:
         value: https://meetmind-demo-web.onrender.com
       - key: ALLOWED_ORIGINS
         value: https://meetmind-demo-web.onrender.com
-
   - type: web
     name: meetmind-demo-web
     runtime: static
@@ -79,13 +77,11 @@ services:
       - path: /*
         name: Referrer-Policy
         value: strict-origin-when-cross-origin
-
   - type: keyvalue
     name: meetmind-demo-cache
     plan: free
     region: singapore
     ipAllowList: []
-
 databases:
   - name: meetmind-demo-db
     databaseName: meetmind
