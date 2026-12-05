@@ -1,0 +1,95 @@
+# MeetMind AI — free Render demo
+# This profile keeps inference local and uses simulated transcription so it fits
+# Render's free compute limits. It is for a demo, not long-running meetings.
+services:
+  - type: web
+    name: meetmind-demo-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: ./api
+    dockerCommand: /bin/sh -c 'alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 10000'
+    healthCheckPath: /api/v1/ping
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
+      - key: POSTGRES_SERVER
+        fromDatabase:
+          name: meetmind-demo-db
+          property: host
+      - key: POSTGRES_PORT
+        fromDatabase:
+          name: meetmind-demo-db
+          property: port
+      - key: POSTGRES_USER
+        fromDatabase:
+          name: meetmind-demo-db
+          property: user
+      - key: POSTGRES_PASSWORD
+        fromDatabase:
+          name: meetmind-demo-db
+          property: password
+      - key: POSTGRES_DB
+        fromDatabase:
+          name: meetmind-demo-db
+          property: database
+      - key: REDIS_URL
+        fromService:
+          name: meetmind-demo-cache
+          type: keyvalue
+          property: connectionString
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: MEETING_AI_PROVIDER
+        value: local
+      - key: TRANSCRIPTION_PROVIDER
+        value: mock
+      - key: LOCAL_STT_ENABLED
+        value: "false"
+      - key: FRONTEND_URL
+        value: https://meetmind-demo-web.onrender.com
+      - key: ALLOWED_ORIGINS
+        value: https://meetmind-demo-web.onrender.com
+
+  - type: web
+    name: meetmind-demo-web
+    runtime: static
+    rootDir: web
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_BASE_URL
+        value: https://meetmind-demo-api.onrender.com
+      - key: VITE_ENVIRONMENT
+        value: production
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    headers:
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+
+  - type: keyvalue
+    name: meetmind-demo-cache
+    plan: free
+    region: singapore
+    ipAllowList: []
+
+databases:
+  - name: meetmind-demo-db
+    databaseName: meetmind
+    user: meetmind
+    plan: free
+    region: singapore
+    ipAllowList: []
